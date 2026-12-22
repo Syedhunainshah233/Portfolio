@@ -3,15 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfolio – SyedTechdevelopers</title>
-<meta name="description" content="Websites and mobile apps by SyedTechdevelopers.">
+<title>Syed Muhammad Hunain – WordPress &amp; WooCommerce Developer</title>
+<meta name="description" content="Portfolio of Syed Muhammad Hunain, WordPress and WooCommerce developer in Karachi: 27 websites, 10 mobile apps, experience and skills.">
 <meta name="theme-color" content="#06030a">
 <link rel="icon" href="https://syedhunainshah233.github.io/logo.svg">
 <style>
-body { margin: 0; background: #06030a; }
-.page { max-width: 1440px; margin: 0 auto; padding: 40px 16px 24px; }
-.page h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.page footer { padding: 40px 0 16px; text-align: center; font: 400 14px/1.5 "Kumbh Sans", system-ui, sans-serif; color: rgba(255,255,255,.55); }
+/* ----- page around the portfolio section (same colors as the tabs) ----- */
+:root { --bg: #06030a; --card: #141414; --bar: #202020; --line: rgba(255,255,255,.09); --text: rgba(255,255,255,.75); --muted: rgba(255,255,255,.6); --pink: #ff6fdf; --brand: linear-gradient(135deg, #ff3fd4 0%, #e000b8 35%, #8a0cc4 70%, #69058d 100%); }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.6 "Kumbh Sans", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 0 16px; }
+.cv, .cv * { box-sizing: border-box; }
+.cv h1, .cv h2, .cv h3, .cv p, .cv ul, .cv dl, .cv dd { margin: 0; padding: 0; }
+.cv h1, .cv h2, .cv h3 { color: #fff; font-weight: 600; text-wrap: balance; }
+.cv ul { list-style: none; }
+.cv a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 6px; }
+.cv h2 { font-size: clamp(26px, 3vw, 36px); line-height: 1.15; letter-spacing: -.02em; }
+.sec { padding-top: 88px; scroll-margin-top: 60px; }
+.sec > h2 { margin-bottom: 28px; }
+
+.top { position: sticky; top: 0; z-index: 50; background: rgba(6,3,10,.86); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 60px; gap: 16px; }
+.top a { color: var(--text); text-decoration: none; font-size: 15px; padding: 10px 0; transition: color .2s; }
+.top a:hover { color: #fff; }
+.top .me { color: #fff; font-weight: 600; white-space: nowrap; }
+.top nav { display: flex; gap: 28px; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 56px; align-items: center; padding: 88px 0 0; }
+.hero h1 { font-size: clamp(38px, 5.6vw, 76px); line-height: 1.02; letter-spacing: -.035em; }
+.hero .role { margin-top: 18px; font-size: clamp(19px, 2vw, 25px); line-height: 1.3; font-weight: 600; color: var(--pink); }
+.hero .sum { margin-top: 18px; max-width: 62ch; font-size: 17px; }
+.cv .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.cv .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; font-weight: 600; color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.2); transition: background-color .25s, box-shadow .25s; }
+.cv .btn:hover { background-color: rgba(255,255,255,.08); }
+.cv .btn.main { border: 0; background-image: var(--brand); box-shadow: 0 10px 26px -10px rgba(224,0,184,.8); }
+.cv .btn.main:hover { box-shadow: 0 14px 30px -8px #e000b8; }
+
+.win { border-radius: 16px; overflow: hidden; background: var(--card); box-shadow: inset 0 0 0 1px var(--line), 0 40px 100px -40px rgba(224,0,184,.5); }
+.win .bar { display: flex; gap: 6px; padding: 13px 16px; background: var(--bar); }
+.win .bar i { width: 8px; height: 8px; border-radius: 50%; background: #ff5f57; }
+.win .bar i:nth-child(2) { background: #febc2e; } .win .bar i:nth-child(3) { background: #28c840; }
+.win dl { padding: 6px 22px 10px; }
+.win dl div { display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-top: 1px solid var(--line); }
+.win dl div:first-child { border-top: 0; }
+.win dt { color: var(--muted); }
+.win dd { color: #fff; font-weight: 600; text-align: right; }
+
+.job { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 12px 48px; padding: 32px 0; border-top: 1px solid var(--line); }
+.job .when { color: #fff; font-weight: 600; }
+.job .where { color: var(--muted); font-size: 15px; }
+.job h3 { font-size: 22px; line-height: 1.25; }
+.job .co { color: var(--pink); font-weight: 600; margin-top: 4px; }
+.job ul { margin-top: 16px; max-width: 78ch; display: grid; gap: 10px; }
+.job li { position: relative; padding-left: 22px; }
+.job li::before { content: ""; position: absolute; left: 0; top: .72em; width: 10px; height: 2px; background: #e000b8; }
+
+.skills { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; }
+.box { background: var(--card); border-radius: 16px; padding: 26px; box-shadow: inset 0 0 0 1px var(--line); }
+.box h3 { font-size: 18px; margin-bottom: 14px; }
+.box li { padding: 5px 0; }
+.box .two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+.high { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 48px; margin-top: 40px; }
+.high h3 { font-size: 18px; margin-bottom: 6px; }
+
+.contact { margin-top: 88px; padding: 48px; border-radius: 20px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; scroll-margin-top: 76px; }
+.contact p { margin-top: 8px; }
+.contact .btns { margin-top: 0; }
+.foot { padding: 40px 0 28px; text-align: center; font-size: 14px; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 56px; }
+  .job { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .skills { grid-template-columns: 1fr 1fr; } .skills .box:first-child { grid-column: 1 / -1; }
+  .high { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .sec { padding-top: 64px; } .contact { margin-top: 64px; padding: 32px 24px; }
+}
+@media (max-width: 620px) {
+  .top .me { display: none; } .top nav { width: 100%; justify-content: space-between; gap: 8px; }
+  .skills { grid-template-columns: minmax(0, 1fr); }
+  .contact .btns, .contact .btn { width: 100%; } .contact .btn { justify-content: center; padding: 0 14px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cv * { transition: none !important; } }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,8 +106,43 @@ body { margin: 0; background: #06030a; }
 </style>
 </head>
 <body>
-<main class="page">
-<h1>Portfolio</h1>
+<header class="top cv">
+<div class="wrap">
+    <a class="me" href="#home">Syed Muhammad Hunain</a>
+    <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</div>
+</header>
+
+<main class="wrap" id="home">
+
+<div class="hero cv">
+    <div>
+        <h1>Syed Muhammad Hunain</h1>
+        <p class="role">WordPress &amp; WooCommerce Developer</p>
+        <p class="sum">I build business, e-commerce, real estate and marketing websites, from custom WordPress themes to fully featured WooCommerce stores. I bring 3 years of experience, including 1 year dedicated to front-end development, with strong PHP and MySQL debugging skills and AI-assisted workflows using ChatGPT and Claude.</p>
+        <div class="btns">
+            <a class="btn main" href="#work">See my work</a>
+            <a class="btn" href="mailto:syedhunainshah120@gmail.com">Email me</a>
+        </div>
+    </div>
+    <div class="win">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <dl>
+            <div><dt>Experience</dt><dd>3 years</dd></div>
+            <div><dt>Websites shown</dt><dd>27</dd></div>
+            <div><dt>Mobile apps</dt><dd>10</dd></div>
+            <div><dt>Location</dt><dd>Karachi, Pakistan</dd></div>
+            <div><dt>Languages</dt><dd>English, Urdu</dd></div>
+        </dl>
+    </div>
+</div>
+
+<div class="sec cv" id="work"><h2>Work</h2></div>
 
 <div class="depf-tw">
 <section class="depf tw-relative tw-w-full tw-m-0 tw-p-0 tw-font-kumbh tw-text-[12px] md:tw-text-[14px] lg:tw-text-[16px] tw-leading-normal tw-text-white/75 tw-antialiased [--gap:8px] md:[--gap:12px] lg:[--gap:16px] [--radius:10px] md:[--radius:14px] lg:[--radius:16px]" data-depf aria-label="Portfolio">
@@ -148,7 +255,79 @@ Dress Up Romi: Season 2 | https://syedhunainshah233.github.io/Dress-Up-Romi/logo
 </section>
 </div>
 
-<footer>© 2026 SyedTechdevelopers</footer>
+<section class="sec cv" id="experience">
+    <h2>Experience</h2>
+    <article class="job">
+        <div><p class="when">2025 – Present</p><p class="where">Canada (Remote)</p></div>
+        <div>
+            <h3>WordPress &amp; WooCommerce Developer</h3>
+            <p class="co">Digital Eminence</p>
+            <ul>
+                <li>Built and customized full WooCommerce stores end to end: product cards and listings, single product pages, cart and checkout, with integrated payment methods.</li>
+                <li>Designed and coded custom WordPress themes from scratch without page builders, giving clients faster, lighter and more maintainable websites.</li>
+                <li>Converted Figma and PSD designs into pixel-perfect, fully responsive websites across business, e-commerce, real estate and marketing.</li>
+                <li>Debugged and resolved PHP and MySQL issues to keep client sites stable, secure and running smoothly.</li>
+                <li>Used AI-assisted workflows with ChatGPT and Claude to speed up custom plugin and theme development while keeping the code clean and readable.</li>
+                <li>Worked directly with international clients and designers, turning requirements into functional, high-quality web solutions.</li>
+            </ul>
+        </div>
+    </article>
+    <article class="job">
+        <div><p class="when">2021 – 2023</p><p class="where">Nazimabad No. 3, Karachi</p></div>
+        <div>
+            <h3>WordPress Developer</h3>
+            <p class="co">KGT Global</p>
+            <ul>
+                <li>Developed and maintained professional WordPress and WooCommerce websites with Elementor and Divi Builder for a wide range of clients.</li>
+                <li>Built custom themes and plugins, and converted Figma and PSD designs into fully functional WordPress sites.</li>
+                <li>Delivered responsive layouts for business, real estate and marketing clients, optimized for mobile, tablet and desktop.</li>
+                <li>Implemented advanced functionality with PHP, JavaScript, HTML and CSS, including dynamic, database-driven features with MySQL.</li>
+                <li>Improved website speed and SEO structure, and worked closely with clients to deliver reliable solutions.</li>
+            </ul>
+        </div>
+    </article>
+</section>
+
+<section class="sec cv" id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+        <div class="box"><h3>Development</h3><ul class="two"><li>HTML / CSS</li><li>JavaScript</li><li>PHP &amp; MySQL</li><li>WordPress</li><li>WooCommerce</li><li>Elementor</li><li>Divi Builder</li><li>Payment Gateways</li><li>Figma / PSD</li><li>Bug Fixing</li></ul></div>
+        <div class="box"><h3>Website types</h3><ul><li>Business Websites</li><li>WooCommerce &amp; E-Commerce</li><li>Real Estate Websites</li><li>Marketing / Landing Pages</li></ul></div>
+        <div class="box"><h3>Tools</h3><ul><li>ChatGPT &amp; Claude</li><li>Figma &amp; Photoshop (Basic)</li><li>Elementor &amp; Divi Builder</li></ul></div>
+    </div>
+    <div class="high">
+        <div><h3>Front-end specialization</h3><p>One year of focused growth in HTML, CSS, JavaScript and responsive UI implementation.</p></div>
+        <div><h3>Custom theme development</h3><p>WordPress themes built from scratch without relying on page builders.</p></div>
+        <div><h3>AI-accelerated development</h3><p>An early adopter of AI-assisted coding to ship plugins and themes faster.</p></div>
+    </div>
+</section>
+
+<section class="sec cv" id="education">
+    <h2>Education</h2>
+    <article class="job">
+        <div><p class="when">2021 – Present</p><p class="where">Karachi, Pakistan</p></div>
+        <div>
+            <h3>Studies in Web Development &amp; Design</h3>
+            <p class="co">Self-Directed / On-the-Job Training</p>
+            <ul>
+                <li>Built practical, job-ready skills in WordPress, WooCommerce, PHP, MySQL and front-end development through hands-on client projects.</li>
+            </ul>
+        </div>
+    </article>
+</section>
+
+<section class="contact cv" id="contact">
+    <div>
+        <h2>Have a website in mind?</h2>
+        <p>Send me the details by email, or call.</p>
+    </div>
+    <div class="btns">
+        <a class="btn main" href="mailto:syedhunainshah120@gmail.com">syedhunainshah120@gmail.com</a>
+        <a class="btn" href="tel:+923265904350">0326-5904350</a>
+    </div>
+</section>
+
+<footer class="foot">© 2026 Syed Muhammad Hunain</footer>
 </main>
 
 <script>

@@ -1,6 +1,6 @@
 # Portfolio
 
-Websites and mobile apps by SyedTechdevelopers.
+Portfolio of Syed Muhammad Hunain, WordPress & WooCommerce developer.
 
 Live: https://syedhunainshah233.github.io/Portfolio/
 
